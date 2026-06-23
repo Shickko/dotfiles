@@ -1,0 +1,75 @@
+(deflisten syuu_memo :initial "また良い一日を"
+  `cat /home/Syuu/Documents/memo.txt`)
+(deflisten system_os  
+  `fastfetch | grep 'Syuu@' | cut -c 30-`)
+(defwidget bar_index []
+  (box :class "box_index"
+    :halign "fill"
+    :valign "center"
+    :spacing 4
+    :space-evenly false
+    :orientation "horizontal"
+    (box :class "box_systemInfo"
+      :halign "start"
+      :valign "center"
+      :spacing 2
+      :orientation "horizontal"
+      (label :class "str_bar_info"
+        :text "${system_os}"
+        :halign "center"
+        :valign "center"
+        :xalign 0.50
+        :yalign 0.50))
+    (box :class "box_systemInfo"
+      :halign "start"
+      :valign "center"
+      :spacing 2
+      :orientation "horizontal"
+      (label :class "str_bar_info"
+        :text "Battery at ${upower} - [${upowerprofile}]"
+	      :halign "center"
+	      :valign "center"
+	      :xalign 0.50
+	      :yalign 0.50))
+    (box :class "box_systemInfo"
+      :halign "start"
+      :valign "center"
+      :spacing 2 
+      :orientation "horizontal"
+      (label :class "str_bar_info"
+        :text "${timeDate.hour}:${timeDate.min}:${timeDate.sec} ${timeDate.day_name} - ${timeDate.year}/${timeDate.month}/${timeDate.day}"
+	      :halign "center"
+	      :valign "center"
+	      :xalign 0.50
+	      :yalign 0.50))
+    (box :class "box_systemInfo"
+      :halign "start"
+      :valign "center"
+      :spacing 2
+      :orientation "horizontal"
+      (label :class "str_bar_info"
+        :text "メモ: ${syuu_memo}"
+      	:halign "center"
+	      :valign "center"
+	      :xalign 0.50
+      	:yalign 0.50))
+    (box :class "box_placeholder"
+      :halign "start"
+      :valign "center"
+      :spacing 2
+      :hexpand true
+      :vexpand false
+      :oorientation "horizontal")
+    (box :class "box_systemInfo"
+      :halign "end"
+      :valign "center"
+      :spacing 2
+      :orientation "horizontal"
+      (label :class "str_bar_info"
+        :text "${windowTitle}"
+        :halign "center"
+        :valign "center"
+        :xalign 0.50
+        :yalign 0.50))
+  )
+)

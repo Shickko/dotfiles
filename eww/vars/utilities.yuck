@@ -1,0 +1,21 @@
+;TimeDate Variables
+(defpoll timeDate :interval "1s"
+  `date +'{
+    "hour": "%H",	"min": "%M",
+    "sec": "%S",  	"year": "%Y",
+    "month": "%m",	"week": "%W",
+    "day": "%d",	
+    "month_name": "%B", "day_name": "%A"
+}'`)
+;Power Managements
+(defpoll upower :interval "30s" 
+  `upower -b | grep percentage | cut -d : -f 2 | cut -c 11-`
+)
+(deflisten upowerprofile :initial `powerprofilesctl get`
+  `cat /var/lib/power-profiles-daemon/state.ini | grep Profile | cut -c 9-`
+)
+;Window Manage
+(defpoll windowTitle :interval "0.5s"
+                     :initial  "[No Active Window]"
+  `hyprctl activewindow -j | grep "title" | cut -d '"' -f 4`
+)

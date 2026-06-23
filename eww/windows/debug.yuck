@@ -1,0 +1,54 @@
+
+(defvar dTitle "debug overlay")
+(defvar dDesc  "variables debug output interface")
+(defvar dVars_TimeDate `[
+  "year", "month", "week",
+  "day", "hour", "min",
+  "sec", "month_name",
+  "day_name"
+]`)
+(defpoll up_float :initial `100`
+  :interval "0.25s"
+    `sensors | grep vddgfx | cut -d : -f 2 | cut -c 7-9`
+)
+
+(defwidget debug []
+  (box :class "box_debug"
+    :halign "start"
+    :valign "start"
+    :hexpand true
+    :vexpand true
+    :spacing 2
+    :orientation "vertical"
+    (label :class "str_debug_title"
+      :text "${dTitle}"     
+      :halign "center"
+      :valign "center"
+      :xalign 0.00
+      :yalign 0.00)
+    (label :class "str_debug"
+      :text "${dDesc}"
+      :halign "center"
+      :valign "center"
+      :xalign 0.00
+      :yalign 0.00)
+    (label :class "str_debug_var"
+      :text "upower.battery: ${upower}"
+      :halign "start"
+      :valign "center")
+    (graph :class "vddgfx_graph"
+      :value {up_float}
+      :time-range "60s"
+      :min 500
+      :max 1000)
+    (label :class "str_debug_var"
+      :text "upower.profile: ${upowerprofile}"
+      :halign "start"
+      :valign "center")
+    (for i in dVars_TimeDate
+      (label :class "str_debug_var"
+        :text "timeDate.${i}: ${timeDate[i]}"
+	:halign "start"
+	:valign "center"))
+  )
+)

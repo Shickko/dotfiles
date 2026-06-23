@@ -1,0 +1,53 @@
+PARSED_ARGS=$(getopt --options s,m:,n: --longoptions topbar-toggle,memo:,nighttime: -- "$@")
+MEMO_DIR=~/Documents
+FUNC_ARG=NONE
+OPT_BAR=NONE
+
+function func_bswitch
+{
+  case $FUNC_ARG in
+    "top")
+      OPT_BAR=stack_main
+  esac
+  if [[ $OPT_BAR == "NONE" ]]; then
+    echo "[ICKO] Undefined Bar Position -> Skipping"
+    exit -1
+  fi
+  if [[ `eww active-windows | grep $OPT_BAR | cut -d ':' -f 1` == $OPT_BAR ]]; then
+    eww close $OPT_BAR
+  else
+    eww open $OPT_BAR
+  fi
+}
+
+function func_memo
+{ 
+  echo $FUNC_ARG >> $MEMO_DIR/memo.txt
+}
+
+function func_brightness
+{
+  BRIGHTNESS_DEFAULT=65278
+  BRIGHTNESS_NIGHT=15738
+  if [[ $FUNC_ARG == '0' ]]; then
+    brightnessctl s $BRIGHTNESS_DEFAULT
+  elif [[ $FUNC_ARG == '1' ]]; then
+    brightnessctl s $BRIGHTNESS_NIGHT
+  fi
+}
+
+case $1 in
+  -s | --topbar-toggle)
+    FUNC_ARG=top
+    func_bswitch
+    ;;
+  -m | --memo)
+    FUNC_ARG=$2
+    func_memo
+    ;;
+  -n | --nighttime)
+    FUNC_ARG=$2
+    func_brightness
+    ;;
+esac
+
