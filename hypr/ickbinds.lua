@@ -10,6 +10,10 @@ local function tui_open(tar)
   return (src.dfexec.terminal .. " -e " .. tar)
 end
 
+rs.utils_prtscrn = {
+  kbind(src.ctlmain, 'Print'),
+  hl.dsp.exec_cmd("grim -o eDP-1 ~/Downloads/prtsc.png")
+}
 rs.utils_barToggle = {
   kbind(src.ctlmain, 'TAB'),
   hl.dsp.exec_cmd("bash " .. src.locdir.bashctl .. "/icko_utils.sh --topbar-toggle")
@@ -28,7 +32,7 @@ rs.utils_focusmode = {
     hl.config({
       decoration = {
         active_opacity    = 1.00,
-        inactive_opacity  = 0.99,
+        inactive_opacity  = 1.00,
       }
     })
   end
@@ -54,6 +58,30 @@ rs.utils_nofocuskitty = {
   hl.dsp.exec_cmd("cp ~/.config/kitty/kitty_main.conf " ..
   "~/.config/kitty/kitty.conf")
 }
+rs.utils_uvol = {
+  "XF86AudioRaiseVolume",
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ " .. 
+  src.utils.stageVol .."%+")
+}
+rs.utils_lvol = {
+  "XF86AudioLowerVolume",
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ " ..
+  src.utils.stageVol .. "%-")
+}
+rs.utils_mvol = {
+  "XF86AudioMute",
+  hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+}
+rs.utils_ubns = {
+  "XF86MonBrightnessUp",
+  hl.dsp.exec_cmd("brightnessctl s " ..
+  src.utils.stageBns .. "%+")
+}
+rs.utils_dbns = {
+  "XF86MonBrightnessDown",
+  hl.dsp.exec_cmd("brightnessctl s " ..
+  src.utils.stageBns .. "%-")
+}
 rs.terminal     = { kbind(src.ctlmain, 'Q'), hl.dsp.exec_cmd(tui_open()) }
 rs.filemanager  = { kbind(src.ctlmain, 'E'), hl.dsp.exec_cmd(tui_open(src.dfexec.fileManager)) }
 rs.texteditor   = { kbind(src.ctlmain, 'T'), hl.dsp.exec_cmd(tui_open(src.dfexec.textEditor)) }
@@ -65,7 +93,7 @@ rs.hypr_pseudo      = { kbind(src.ctlmain, 'P'), hl.dsp.window.pseudo("toggle", 
 rs.hypr_closeactive = { kbind(src.ctlmain, 'C'), hl.dsp.window.close("activewindow") }
 rs.hypr_killactive  = { kbind(src.ctlsub,  'C'), hl.dsp.window.kill("activewindow") }
 rs.hypr_togglefloat = { kbind(src.ctlmain, 'V'), hl.dsp.window.float("toggle", "activewindow") }
--- rs.hypr_togglesplit = { kbind(src.ctlmain, 'J'), hl.dsp.window.() }
+rs.hypr_togglesplit = { kbind(src.ctlmain, 'J'), hl.dsp.layout("togglesplit") }
 rs.openspace_extra = { kbind(src.ctlmain, 'S'),  hl.dsp.workspace.toggle_special("extra") }
 rs.mvtospace_extra = { kbind(src.ctlsub,  'S'),  hl.dsp.window.move({ workspace = "special:extra" }) }
 rs.resizeR  = { kbind(src.ctlmain, "mouse:273"), hl.dsp.window.resize() }
